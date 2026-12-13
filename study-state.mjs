@@ -17,6 +17,7 @@ export function validateState(x) {
   if (Object.keys(x.route).some(id => !validRouteId(id) || typeof x.route[id] !== 'boolean')) throw Error('学习路线无效');
   if (x.quizHistory.some(q => !isRecord(q) || !Number.isInteger(q.correct) || !Number.isInteger(q.total) || q.correct < 0 || q.correct > q.total || q.total > 100 || typeof q.date !== 'string')) throw Error('测验记录无效');
   if (x.quizAttempts !== undefined && (!Array.isArray(x.quizAttempts) || x.quizAttempts.length > 2000 || x.quizAttempts.some(a => !isRecord(a) || !quizIdSet.has(a.quizId) || typeof a.correct !== 'boolean' || !Number.isFinite(a.at) || a.at < 0))) throw Error('逐题记录无效');
+  if (x.activeLessonId !== undefined && !/^l(?:0[1-9]|1[0-5])$/.test(x.activeLessonId)) throw Error('当前课程记录无效');
   return x;
 }
 function parse(s, fallback) { try { return JSON.parse(s ?? '') } catch { return fallback } }

@@ -7,6 +7,15 @@ home.className = 'card adaptive-card';
 home.setAttribute('aria-labelledby','adaptiveTitle');
 home.innerHTML = '<div class="over">OFFLINE STUDY GUIDE · 本机规则</div><h2 id="adaptiveTitle">今天建议学什么</h2><p id="adaptiveReason" role="status"></p><button id="adaptiveGo" class="primary" type="button">开始建议练习 →</button><p class="sub">只根据本机答题与闪卡记录排序；学习状态不代表语言熟练度。</p>';
 document.querySelector('.learning-route').before(home);
+const directory=document.createElement('section');
+directory.id='courseDirectory';
+directory.className='card course-directory';
+directory.innerHTML='<h2 tabindex="-1">全部 15 课</h2><p class="sub">点击课程即可进入该课导图；应用会记住上次选择。</p><div class="course-grid" id="courseGrid"></div>';
+home.after(directory);
+const catalogButton=document.createElement('button');
+catalogButton.type='button';catalogButton.className='soft';catalogButton.textContent='浏览全部 15 课';
+catalogButton.onclick=()=>{directory.scrollIntoView({block:'start',behavior:'smooth'});directory.querySelector('h2').focus({preventScroll:true})};
+document.querySelector('.hero-actions').append(catalogButton);
 const focusedPractice=document.createElement('section');
 focusedPractice.id='adaptivePractice';
 focusedPractice.className='sample-practice';
@@ -17,6 +26,25 @@ report.className = 'card adaptive-card';
 report.innerHTML = '<h3>语法学习诊断</h3><p class="sub">“待学”表示没有逐题或闪卡记录；“练习中”表示已有记录；“待复习”表示已练闪卡到期。旧版整轮成绩无法准确归到单个语法点。</p><div id="conceptReport"></div>';
 document.getElementById('review').append(report);
 let catalog, next;
+function renderDirectory(){
+  if(!catalog)return;
+  const grid=document.getElementById('courseGrid');
+  if(grid.children.length!==catalog.lessons.length){
+    grid.replaceChildren();
+    for(const [index,lesson] of catalog.lessons.entries()){
+      const button=document.createElement('button');button.type='button';button.className='course-choice';
+      button.dataset.lessonIndex=String(index);
+      button.textContent=`第 ${index+1} 课 · ${lesson.title}`;
+      button.onclick=()=>{picker.value=String(index);picker.dispatchEvent(new Event('change',{bubbles:true}));window.openLearningTab?.('map')};
+      grid.append(button);
+    }
+  }
+  for(const button of grid.children){
+    const selected=button.dataset.lessonIndex===picker.value;
+    button.classList.toggle('selected',selected);
+    if(selected)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+  }
+}
 function showFocusedQuiz(chosen){
   const lesson=catalog.lessons.find(x=>x.lessonId===chosen.lessonId);
   const question=lesson?.quiz.find(x=>x.id===chosen.quizId);
@@ -45,6 +73,7 @@ function showFocusedQuiz(chosen){
 }
 function render() {
   if (!catalog) return;
+  renderDirectory();
   let state;
   try { state = loadState(localStorage); }
   catch { document.getElementById('adaptiveReason').textContent='学习记录暂不可读，请先检查本机备份。'; return; }
