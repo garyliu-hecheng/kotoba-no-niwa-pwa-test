@@ -8,13 +8,14 @@ const validCardId = id => cardIdSet.has(id);
 const validQuiz = q => isRecord(q) && Number.isInteger(q.correct) && Number.isInteger(q.total) && q.correct >= 0 && q.correct <= q.total && q.total <= 100 && typeof q.date === 'string';
 const validRouteId = id => ['map','comic','flash','quiz'].includes(id) || /^l(?:0[2-9]|1[0-5]):(?:map|comic|flash|quiz)$/.test(id);
 const validImportDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value.slice(0,10)).toISOString().slice(0,10) === value.slice(0,10);
-const validSrs = x => isRecord(x) && Number.isInteger(x.step) && x.step >= 0 && x.step <= 5 && Number.isFinite(x.due) && x.due >= 0 && Number.isFinite(x.last) && x.last >= 0;
+const validSrs = x => isRecord(x) && Number.isInteger(x.step) && x.step >= 0 && x.step <= 5 && Number.isFinite(x.due) && x.due >= 0 && Number.isFinite(x.last) && x.last >= 0 && (x.lapses === undefined || Number.isInteger(x.lapses) && x.lapses >= 0 && x.lapses <= 100000);
 export function validateState(x) {
   if (!isRecord(x) || x.schemaVersion !== 1 || !isRecord(x.srs) || !Array.isArray(x.known) || !isRecord(x.route) || !Array.isArray(x.quizHistory)) throw Error('学习记录格式无效');
   if (Object.keys(x.srs).some(id => !validCardId(id) || !validSrs(x.srs[id]))) throw Error('复习记录无效');
   if (x.known.some(id => !validCardId(id))) throw Error('闪卡记录无效');
   if (Object.keys(x.route).some(id => !validRouteId(id) || typeof x.route[id] !== 'boolean')) throw Error('学习路线无效');
   if (x.quizHistory.some(q => !isRecord(q) || !Number.isInteger(q.correct) || !Number.isInteger(q.total) || q.correct < 0 || q.correct > q.total || q.total > 100 || typeof q.date !== 'string')) throw Error('测验记录无效');
+  if (x.quizAttempts !== undefined && (!Array.isArray(x.quizAttempts) || x.quizAttempts.length > 2000 || x.quizAttempts.some(a => !isRecord(a) || !(/^(?:l(?:0[1-9]|1[0-5])-q\d+|l01-local-q[1-6])$/.test(a.quizId)) || typeof a.correct !== 'boolean' || !Number.isFinite(a.at) || a.at < 0))) throw Error('逐题记录无效');
   return x;
 }
 function parse(s, fallback) { try { return JSON.parse(s ?? '') } catch { return fallback } }
@@ -54,5 +55,5 @@ export function inspectBackup(raw) {
 }
 export function gradeCard(previous, success, now=Date.now()) {
   const step=success ? Math.min((previous?.step ?? 0)+1,5) : 0;
-  return {step,due:now+(success?[0,1,3,7,14,30][step]*86400000:120000),last:now};
+  return {step,due:now+(success?[0,1,3,7,14,30][step]*86400000:120000),last:now,lapses:(previous?.lapses ?? 0)+(success?0:1)};
 }
