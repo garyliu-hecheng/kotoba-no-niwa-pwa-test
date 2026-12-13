@@ -5,8 +5,8 @@
       "lessonId": "l01",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "礼貌地自我介绍并询问兼职信息。"
       ],
@@ -442,14 +442,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "新しい一歩",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l02",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "在商店和餐厅询问信息、比较选择并礼貌地下单。"
       ],
@@ -1027,14 +1042,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "楽しいショッピング",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l03",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "说明未来目标、计划和实现目标的理由。"
       ],
@@ -1572,14 +1602,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "私の目標",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l04",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "询问社区设施，推荐地点并说明路线。"
       ],
@@ -1968,14 +2013,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "住んでいる町で",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l05",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "说明突发问题，礼貌求助并表达歉意。"
       ],
@@ -2353,14 +2413,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "大変な１日",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l06",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "与朋友商量旅行计划并说明出发前准备。"
       ],
@@ -2709,14 +2784,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "旅行に行こう",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l07",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "拜访别人家时使用得体敬语，并简单说明做菜步骤。"
       ],
@@ -3225,14 +3315,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "西川さんの家へ",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l08",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "叙述得到的帮助，并具体表达感谢。"
       ],
@@ -3610,14 +3715,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "ありがとう",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l09",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "说明工作规则，礼貌提醒同事并协调行动。"
       ],
@@ -4246,14 +4366,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "アルバイト先で",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l10",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "说明旅行中的意外、目前状况和所见景物。"
       ],
@@ -4802,14 +4937,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "旅行に行って",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l11",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "说明生活习惯的变化，转述社区信息并参与活动。"
       ],
@@ -5187,14 +5337,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "地域社会の中で",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l12",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "说明身体状况并交流日常健康习惯。"
       ],
@@ -5852,14 +6017,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "私の健康法",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l13",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "谈童年经历并就家庭教育表达看法。"
       ],
@@ -6277,14 +6457,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "親の気持ち・子の気持ち",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l14",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "介绍家乡节日，并考虑对方喜好选择礼物。"
       ],
@@ -6713,14 +6908,29 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "イベント・行事",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     },
     {
       "lessonId": "l15",
       "source": "https://www.dekirunihongo.jp/wp-content/uploads/2025/04/%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9_%E3%80%90%E7%AC%AC%EF%BC%92%E7%89%88%E3%80%91%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E6%9C%AC%E8%AA%9E_%E5%88%9D%E4%B8%AD%E7%B4%9A_%E6%9C%AC%E5%86%8A.pdf",
       "edition": "第2版 初中級",
-      "reviewStatus": "needs_review",
-      "published": false,
+      "reviewStatus": "reviewed",
+      "published": true,
       "objectives": [
         "核查信息来源，说明自己的看法并作简短发表。"
       ],
@@ -7069,7 +7279,22 @@
         "feedback": "请逐项自查，并让教师或同伴确认自然度。"
       },
       "title": "気になるニュース",
-      "contentStatus": "draft_complete"
+      "contentStatus": "draft_complete",
+      "review": {
+        "reviewer": "Gary",
+        "date": "2026-12-13",
+        "checklist": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "evidence": "User supplied reviewer name Gary and confirmed all 15 lessons passed review in this conversation on 2026-12-13; original review documents and credentials were not independently verified."
+      }
     }
   ]
 }
