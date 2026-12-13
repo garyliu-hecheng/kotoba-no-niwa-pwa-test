@@ -42,6 +42,6 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingProm
 window.addEventListener('appinstalled',()=>{pendingPrompt=null;installButton.textContent='✅ 已安装';help.hidden=true});
 installButton.onclick=async()=>{if(isStandalone()){help.hidden=false;document.getElementById('installMessage').textContent='当前已经作为桌面应用运行。';return}if(pendingPrompt){const p=pendingPrompt;pendingPrompt=null;await p.prompt();return}help.hidden=!help.hidden};
 document.getElementById('closeInstallHelp').onclick=()=>help.hidden=true;
-if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)onlineStatus.textContent='🟢 在线 · 离线缓存已准备'}).catch(err=>{console.warn('PWA cache:',err);onlineStatus.textContent='⚠️ 离线缓存未启用'}));
+if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)onlineStatus.textContent='🟢 在线 · 离线缓存已准备'}).catch(err=>{console.warn('PWA cache:',err);onlineStatus.textContent='⚠️ 离线缓存未启用'}));
 
 window.resetFlashSession=()=>{dueMode=false;idx=0;flipped=false;flashRender()};
