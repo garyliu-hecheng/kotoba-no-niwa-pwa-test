@@ -23,7 +23,7 @@ function render(){const lesson=current();if(!lesson)return;holder.replaceChildre
 }
 const panelIds=['map','notes','comic','flash','quiz'];
 const panels=Object.fromEntries(panelIds.map(id=>{const panel=document.getElementById(id);const original=[...panel.children];const dynamic=add(panel,'div','','lesson-panel-content');return [id,{original,dynamic}]}));
-const heroCopy={over:document.querySelector('.hero .over').textContent,title:document.querySelector('.hero h1').innerHTML,sub:document.querySelector('.hero-sub').textContent};
+const heroCopy={over:document.querySelector('.hero .over').textContent,titleNodes:[...document.querySelector('.hero h1').childNodes].map(node=>node.cloneNode(true)),sub:document.querySelector('.hero-sub').textContent};
 const originalReviewDue=document.getElementById('reviewDue').onclick;
 const originalResetFlash=window.resetFlashSession;
 let dueMode=false;
@@ -32,7 +32,7 @@ function mark(step){window.markLearningStep?.(step)}
 function renderPanels(lesson){
  const index=Number(lessonSelect.value)||0;const other=index>0;
  for(const {original,dynamic} of Object.values(panels)){for(const child of original)child.hidden=other;dynamic.hidden=!other;dynamic.replaceChildren()}
- const hero=document.querySelector('.hero');hero.querySelector('.over').textContent=other?`JAPANESE LEARNING · LESSON ${String(index+1).padStart(2,'0')}`:heroCopy.over;hero.querySelector('h1').innerHTML=other?`第 ${index+1} 课<br>${lesson.title}`:heroCopy.title;hero.querySelector('.hero-sub').textContent=other?lesson.objectives[0]:heroCopy.sub;
+ const hero=document.querySelector('.hero');hero.querySelector('.over').textContent=other?`JAPANESE LEARNING · LESSON ${String(index+1).padStart(2,'0')}`:heroCopy.over;const title=hero.querySelector('h1');title.replaceChildren(...(other?[`第 ${index+1} 课`,document.createElement('br'),lesson.title]:heroCopy.titleNodes.map(node=>node.cloneNode(true))));hero.querySelector('.hero-sub').textContent=other?lesson.objectives[0]:heroCopy.sub;
  document.querySelector('.route-head .over').textContent=`TODAY'S JOURNEY · 第${index+1}课`;
  document.querySelector('[data-step="flash"] small').textContent=`${lesson.cards.length} 张闪卡`;
  document.querySelector('[data-step="quiz"] small').textContent=`${lesson.quiz.length} 道测验`;
