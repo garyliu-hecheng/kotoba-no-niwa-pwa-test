@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-12-13",
+  "lessons": [
+    {"lessonId":"l01","decision":"pending_teacher_review","published":false},
+    {"lessonId":"l02-l15","decision":"content_not_authored","published":false}
+  ]
+}
