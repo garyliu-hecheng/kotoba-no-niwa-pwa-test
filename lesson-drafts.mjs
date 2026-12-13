@@ -9,7 +9,7 @@ const current=()=>catalog?.lessons[Number(lessonSelect.value)||0];
 function getState(){try{return loadState(localStorage)}catch{return null}}
 function saveState(state){try{localStorage.setItem(STATE_KEY,JSON.stringify(state));return true}catch{return false}}
 function speak(text,status){return speakJapanese(text,status,Number(document.getElementById('speechRate')?.value||.86))}
-function render(){const lesson=current();if(!lesson)return;holder.replaceChildren();add(holder,'h2',`第 ${Number(lessonSelect.value)+1} 课 · ${lesson.title}`);add(holder,'p',lesson.published?'课程内容 · 已记录审校通过':'原创教学草稿 · 尚未经过教师审校','draft-warning');
+function render(){const lesson=current();if(!lesson)return;holder.replaceChildren();add(holder,'h2',`第 ${Number(lessonSelect.value)+1} 课 · ${lesson.title}`);add(holder,'p',lesson.published?'课程内容 · 测试版，修订项待补审':'原创教学草稿 · 尚未经过教师审校','draft-warning');
  if(!lesson.published){const toggle=add(holder,'button',preview?'收起教师预览':'查看教师预览（未审校）');toggle.type='button';toggle.onclick=()=>{preview=!preview;render()};if(!preview){add(holder,'p','此课材料尚未发布。教师可展开检查目标、例句、情景、闪卡和测验。');return}}
  const print=add(holder,'button','打印本课讲义');print.type='button';print.onclick=()=>window.print();
  add(holder,'h3','学习目标');for(const objective of lesson.objectives)add(holder,'p',objective);
