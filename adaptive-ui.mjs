@@ -6,20 +6,28 @@ const courseHome=document.createElement('section');
 courseHome.id='home';
 courseHome.className='panel show course-home';
 document.querySelector('main').prepend(courseHome);
+const spotlight=document.createElement('section');
+spotlight.className='course-spotlight glass-surface';
+spotlight.innerHTML='<div class="spotlight-top"><span>当前课程</span><span>继续学习</span></div><div class="spotlight-body"><div><h2 id="spotlightTitle">正在加载课程…</h2><p id="spotlightSubtitle"></p></div><button id="spotlightGo" type="button" aria-label="进入当前课程">↗</button></div>';
+function showLessonIntro(){requestAnimationFrame(()=>{const heading=document.querySelector('.hero h1');heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo({top:0,behavior:'auto'})})}
+spotlight.querySelector('#spotlightGo').onclick=()=>{window.openLearningTab?.('map');showLessonIntro()};
+courseHome.prepend(spotlight);
 const home = document.createElement('section');
 home.className = 'card adaptive-card';
 home.setAttribute('aria-labelledby','adaptiveTitle');
 home.innerHTML = '<div class="over">OFFLINE STUDY GUIDE · 本机规则</div><h2 id="adaptiveTitle">今天建议学什么</h2><p id="adaptiveReason" role="status"></p><button id="adaptiveGo" class="primary" type="button">开始建议练习 →</button><p class="sub">只根据本机答题与闪卡记录排序；学习状态不代表语言熟练度。</p>';
 courseHome.append(home);
+courseHome.append(document.querySelector('.installrow'),document.getElementById('installHelp'));
 const directory=document.createElement('section');
 directory.id='courseDirectory';
 directory.className='card course-directory';
-directory.innerHTML='<h2 tabindex="-1">全部 15 课</h2><p class="sub">点击课程即可进入该课导图；应用会记住上次选择。</p><div class="course-grid" id="courseGrid"></div>';
-courseHome.prepend(directory);
+directory.innerHTML='<div class="course-directory-head"><h2 tabindex="-1">选择课程</h2><span>共 15 课</span></div><div class="course-grid" id="courseGrid"></div><p class="course-privacy">学习记录仅保存在这台设备 · 课程进度是练习记录，不代表能力认证</p>';
+spotlight.after(directory);
 const catalogButton=document.createElement('button');
 catalogButton.type='button';catalogButton.className='soft';catalogButton.textContent='浏览全部 15 课';
 catalogButton.onclick=()=>{window.openLearningTab?.('home');directory.scrollIntoView({block:'start',behavior:'smooth'});directory.querySelector('h2').focus({preventScroll:true})};
 document.querySelector('.hero-actions').append(catalogButton);
+document.getElementById('installFromMore').onclick=()=>{document.getElementById('installApp').click();window.openLearningTab?.('home');requestAnimationFrame(()=>{if(!document.getElementById('installHelp').hidden)document.getElementById('installHelp').scrollIntoView({block:'start'})})};
 const focusedPractice=document.createElement('section');
 focusedPractice.id='adaptivePractice';
 focusedPractice.className='sample-practice';
@@ -29,17 +37,44 @@ const report = document.createElement('section');
 report.className = 'card adaptive-card';
 report.innerHTML = '<h3>语法学习诊断</h3><p class="sub">“待学”表示没有逐题或闪卡记录；“练习中”表示已有记录；“待复习”表示已练闪卡到期。旧版整轮成绩无法准确归到单个语法点。</p><div id="conceptReport"></div>';
 document.getElementById('review').append(report);
+const soundKey='kotoba-ui-sound:v1';
+let soundEnabled=false;try{soundEnabled=localStorage.getItem(soundKey)==='on'}catch{}
+const soundSettings=document.createElement('div');soundSettings.className='sound-settings';
+const soundButton=document.createElement('button');soundButton.type='button';soundButton.className='soft';
+const soundHelp=document.createElement('p');soundHelp.className='sub';soundHelp.textContent='轻触反馈只用于界面操作，默认关闭；日语朗读不叠加提示音。';
+function updateSoundButton(){soundButton.textContent=`界面轻触音：${soundEnabled?'开启':'关闭'}`;soundButton.setAttribute('aria-pressed',String(soundEnabled))}
+soundButton.onclick=()=>{soundEnabled=!soundEnabled;try{localStorage.setItem(soundKey,soundEnabled?'on':'off')}catch{}updateSoundButton()};
+updateSoundButton();soundSettings.append(soundButton,soundHelp);document.querySelector('#review .card').append(soundSettings);
+let audioContext;
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!soundEnabled||!button||button===soundButton||!button.matches('.course-choice,.toolbar button,.route-step,.primary')||button.matches('#speakFlash,.speakit')||button.textContent.includes('朗读'))return;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;
+ try{
+  audioContext??=new AudioContextClass();if(audioContext.state==='suspended')void audioContext.resume().catch(()=>{});
+  const now=audioContext.currentTime;const tone=audioContext.createOscillator();const gain=audioContext.createGain();
+  tone.type='sine';tone.frequency.setValueAtTime(680,now);tone.frequency.exponentialRampToValueAtTime(880,now+.045);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.018,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.072);
+  tone.connect(gain).connect(audioContext.destination);tone.start(now);tone.stop(now+.075);
+ }catch{}
+},true);
 let catalog, next;
+const courseSubtitles=['礼貌介绍','购物与点餐','计划与目标','社区与路线','意外与求助','旅行计划','拜访与敬语','感谢与帮助','工作中的规则','旅途中的意外','社区与习惯','健康与建议','家庭与成长','节日与礼物','新闻与观点'];
 function renderDirectory(){
   if(!catalog)return;
   const grid=document.getElementById('courseGrid');
   if(grid.children.length!==catalog.lessons.length){
     grid.replaceChildren();
     for(const [index,lesson] of catalog.lessons.entries()){
-      const button=document.createElement('button');button.type='button';button.className='course-choice';
+      const button=document.createElement('button');button.type='button';button.className='course-choice glass-surface';
       button.dataset.lessonIndex=String(index);
-      button.textContent=`第 ${index+1} 课 · ${lesson.title}`;
-      button.onclick=()=>{picker.value=String(index);picker.dispatchEvent(new Event('change',{bubbles:true}));window.openLearningTab?.('map')};
+      button.setAttribute('aria-label',`第 ${index+1} 课：${lesson.title}`);
+      const number=document.createElement('span');number.className='course-number';number.textContent=`LESSON ${String(index+1).padStart(2,'0')}`;
+      const arrow=document.createElement('span');arrow.className='course-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+      const title=document.createElement('span');title.className='course-title';title.textContent=lesson.title;
+      const subtitle=document.createElement('span');subtitle.className='course-subtitle';subtitle.textContent=courseSubtitles[index];
+      button.append(number,arrow,title,subtitle);
+      button.onclick=()=>{picker.value=String(index);picker.dispatchEvent(new Event('change',{bubbles:true}));showLessonIntro()};
       grid.append(button);
     }
   }
@@ -48,6 +83,10 @@ function renderDirectory(){
     button.classList.toggle('selected',selected);
     if(selected)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
   }
+  const current=catalog.lessons[Number(picker.value)]||catalog.lessons[0];
+  document.getElementById('spotlightTitle').textContent=`第 ${Number(picker.value)+1} 课 · ${current.title}`;
+  document.getElementById('spotlightSubtitle').textContent=courseSubtitles[Number(picker.value)];
+  spotlight.querySelector('#spotlightGo').setAttribute('aria-label',`进入第 ${Number(picker.value)+1} 课：${current.title}`);
 }
 function showFocusedQuiz(chosen){
   const lesson=catalog.lessons.find(x=>x.lessonId===chosen.lessonId);
