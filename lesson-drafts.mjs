@@ -1,4 +1,5 @@
 import {loadState,gradeCard,STATE_KEY} from './study-state.mjs';
+import {speakJapanese} from './speech.mjs';
 const lessonSelect=document.getElementById('lesson');const holder=document.createElement('section');holder.id='teacherPreview';holder.className='card';document.getElementById('sources').after(holder);
 let catalog=null,preview=false,cardIndex=0,quizIndex=0,quizCorrect=0,answered=false;
 const make=(tag,content='',className='')=>{const node=document.createElement(tag);node.textContent=content;if(className)node.className=className;return node};
@@ -6,7 +7,7 @@ const add=(parent,tag,content='',className='')=>{const node=make(tag,content,cla
 const current=()=>catalog?.lessons[Number(lessonSelect.value)||0];
 function getState(){try{return loadState(localStorage)}catch{return null}}
 function saveState(state){try{localStorage.setItem(STATE_KEY,JSON.stringify(state));return true}catch{return false}}
-function speak(text,status){if(!('speechSynthesis' in window)){status.textContent='此浏览器不支持朗读；日语文本仍可阅读。';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=Number(document.getElementById('speechRate')?.value||.86);u.onerror=()=>status.textContent='朗读失败，请检查设备日语语音包。';speechSynthesis.speak(u);status.textContent='正在尝试朗读。'}
+function speak(text,status){return speakJapanese(text,status,Number(document.getElementById('speechRate')?.value||.86))}
 function sceneArt(number,label){const box=make('div','','draft-art');const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 260 120');svg.setAttribute('aria-hidden','true');for(const [tag,attrs] of [['rect',{x:0,y:0,width:260,height:120,fill:'#e8f0e6'}],['circle',{cx:210,cy:28,r:18,fill:'#f1cf7d'}],['rect',{x:0,y:90,width:260,height:30,fill:'#bfd3ba'}],['rect',{x:38,y:45,width:80,height:45,rx:8,fill:'#fffaf0'}],['circle',{cx:166,cy:63,r:13,fill:'#d6a67f'}],['rect',{x:151,y:76,width:30,height:25,rx:8,fill:'#426e5a'}],['circle',{cx:205,cy:67,r:11,fill:'#d6a67f'}],['rect',{x:193,y:78,width:24,height:22,rx:7,fill:'#698bb0'}]]){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));svg.append(e)}box.append(svg);add(box,'span',`${number}. ${label}`,'draft-scene-label');return box}
 function render(){const lesson=current();if(!lesson)return;holder.replaceChildren();add(holder,'h2',`第 ${Number(lessonSelect.value)+1} 课 · ${lesson.title}`);add(holder,'p',lesson.published?'课程内容 · 已记录审校通过':'原创教学草稿 · 尚未经过教师审校','draft-warning');
  if(!lesson.published){const toggle=add(holder,'button',preview?'收起教师预览':'查看教师预览（未审校）');toggle.type='button';toggle.onclick=()=>{preview=!preview;render()};if(!preview){add(holder,'p','此课材料尚未发布。教师可展开检查目标、例句、情景、闪卡和测验。');return}}
