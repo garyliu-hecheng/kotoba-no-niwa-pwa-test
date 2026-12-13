@@ -32,7 +32,7 @@ export function conceptDiagnostics(graph, state, now = Date.now()) {
     const latest = answers.at(-1);
     const dueCards = node.cardIds.filter(id => state?.srs?.[id] && state.srs[id].due <= now);
     const lapses = cards.reduce((n, c) => n + (c.lapses || 0), 0);
-    const weak = latest?.correct === false || lapses > 0;
+    const weak = latest?.correct === false || cards.some(c => c.step === 0 && (c.lapses || 0) > 0);
     const status = dueCards.length ? '待复习' : cards.length || answers.length ? '练习中' : '待学';
     return {...node, status, dueCards, lapses, weak, quizCount: answers.length,
       quizCorrect: answers.filter(x => x.correct).length};
