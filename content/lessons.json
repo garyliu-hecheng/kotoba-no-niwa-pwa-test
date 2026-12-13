@@ -29,16 +29,16 @@
         {
           "id": "l01-g4",
           "label": "Nなら",
-          "explanation": "参りました是来ました的自谦表达。"
+          "explanation": "なら承接对方提出的条件，或限定当前谈论的话题。"
         },
         {
           "id": "l01-g5",
-          "label": "VるのがA",
+          "label": "Vるようになります",
           "explanation": "ようになりました表示能力变化。"
         },
         {
           "id": "l01-g6",
-          "label": "Vるようになります",
+          "label": "VるのがA",
           "explanation": "のが好きです评价行为。"
         },
         {
@@ -487,12 +487,12 @@
         {
           "id": "l02-g4",
           "label": "Vにくいです／Vやすいです",
-          "explanation": "やすい表示容易做。"
+          "explanation": "动词ます形去掉ます后接やすい／にくい，表示容易／难以做。"
         },
         {
           "id": "l02-g5",
           "label": "Nにします",
-          "explanation": "にくい表示难以做。"
+          "explanation": "にします表示从选项中做出选择。"
         },
         {
           "id": "l02-g6",
@@ -569,7 +569,7 @@
           "zh": "字太小，不容易读。",
           "note": "にくい表示难以做。",
           "audioText": "この字は小さくて読みにくいです。",
-          "grammarId": "l02-g5"
+          "grammarId": "l02-g4"
         },
         {
           "id": "l02-e6",
@@ -669,7 +669,7 @@
           "id": "l02-c5",
           "front": "この字は小さくて読みにくいです。",
           "back": "字太小，不容易读。",
-          "grammarId": "l02-g5",
+          "grammarId": "l02-g4",
           "audioText": "この字は小さくて読みにくいです。"
         },
         {
@@ -811,7 +811,7 @@
           "correctIndex": 1,
           "explanation": "にくい表示难以做。",
           "audioText": "この字は小さくて読みにくいです。",
-          "grammarId": "l02-g5",
+          "grammarId": "l02-g4",
           "exampleId": "l02-e5"
         },
         {
@@ -1641,12 +1641,12 @@
         },
         {
           "id": "l04-g3",
-          "label": "Vたらいいです",
+          "label": "Vたら、～",
           "explanation": "たら表示先后步骤。"
         },
         {
           "id": "l04-g4",
-          "label": "Vるといいです",
+          "label": "Vると、Nがあります",
           "explanation": "と用于说明路线后的结果。"
         },
         {
@@ -1656,7 +1656,7 @@
         },
         {
           "id": "l04-g6",
-          "label": "Vると、Nがあります",
+          "label": "Vるといいです",
           "explanation": "といいです表示建议。"
         },
         {
@@ -2813,18 +2813,18 @@
       "grammarPoints": [
         {
           "id": "l07-g1",
-          "label": "尊敬語",
+          "label": "おVになります",
           "explanation": "お帰りになる是尊敬表达。"
         },
         {
           "id": "l07-g2",
-          "label": "おVになります",
+          "label": "おVします",
           "explanation": "お持ちします表示谦逊地提供帮助。"
         },
         {
           "id": "l07-g3",
-          "label": "おVします",
-          "explanation": "礼貌邀请客人入座。"
+          "label": "おVください",
+          "explanation": "おVください是对对方提出礼貌请求，适用于邀请客人就座等场合。"
         },
         {
           "id": "l07-g4",
@@ -3344,12 +3344,12 @@
       "grammarPoints": [
         {
           "id": "l08-g1",
-          "label": "Vてあげます",
+          "label": "Vてもらいます",
           "explanation": "てもらいます突出自己得到帮助。"
         },
         {
           "id": "l08-g2",
-          "label": "Vてもらいます",
+          "label": "Vてあげます",
           "explanation": "てあげます表示为别人做事。"
         },
         {
@@ -6067,7 +6067,7 @@
         {
           "id": "l13-g5",
           "label": "Vさせてもらいます",
-          "explanation": "させてくれます表示允许。"
+          "explanation": "させてもらいます表示得到对方允许后做某事。"
         },
         {
           "id": "l13-g6",
@@ -6124,7 +6124,7 @@
           "zh": "母亲让我自己选喜欢的书。",
           "note": "させてくれます表示允许。",
           "audioText": "母は好きな本を選ばせてくれました。",
-          "grammarId": "l13-g5"
+          "grammarId": "l13-g7"
         },
         {
           "id": "l13-e6",
@@ -6192,7 +6192,7 @@
           "id": "l13-c5",
           "front": "母は好きな本を選ばせてくれました。",
           "back": "母亲让我自己选喜欢的书。",
-          "grammarId": "l13-g5",
+          "grammarId": "l13-g7",
           "audioText": "母は好きな本を選ばせてくれました。"
         },
         {
@@ -6306,7 +6306,7 @@
           "correctIndex": 1,
           "explanation": "させてくれます表示允许。",
           "audioText": "母は好きな本を選ばせてくれました。",
-          "grammarId": "l13-g5",
+          "grammarId": "l13-g7",
           "exampleId": "l13-e5"
         },
         {
