@@ -6,12 +6,13 @@ const isRecord = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const cardIdSet = new Set(ALL_CARD_IDS);
 const validCardId = id => cardIdSet.has(id);
 const validQuiz = q => isRecord(q) && Number.isInteger(q.correct) && Number.isInteger(q.total) && q.correct >= 0 && q.correct <= q.total && q.total <= 100 && typeof q.date === 'string';
+const validRouteId = id => ['map','comic','flash','quiz'].includes(id) || /^l(?:0[2-9]|1[0-5]):(?:map|comic|flash|quiz)$/.test(id);
 const validSrs = x => isRecord(x) && Number.isInteger(x.step) && x.step >= 0 && x.step <= 5 && Number.isFinite(x.due) && x.due >= 0 && Number.isFinite(x.last) && x.last >= 0;
 export function validateState(x) {
   if (!isRecord(x) || x.schemaVersion !== 1 || !isRecord(x.srs) || !Array.isArray(x.known) || !isRecord(x.route) || !Array.isArray(x.quizHistory)) throw Error('学习记录格式无效');
   if (Object.keys(x.srs).some(id => !validCardId(id) || !validSrs(x.srs[id]))) throw Error('复习记录无效');
   if (x.known.some(id => !validCardId(id))) throw Error('闪卡记录无效');
-  if (Object.keys(x.route).some(id => !['map','comic','flash','quiz'].includes(id) || typeof x.route[id] !== 'boolean')) throw Error('学习路线无效');
+  if (Object.keys(x.route).some(id => !validRouteId(id) || typeof x.route[id] !== 'boolean')) throw Error('学习路线无效');
   if (x.quizHistory.some(q => !isRecord(q) || !Number.isInteger(q.correct) || !Number.isInteger(q.total) || q.correct < 0 || q.correct > q.total || q.total > 100 || typeof q.date !== 'string')) throw Error('测验记录无效');
   return x;
 }
