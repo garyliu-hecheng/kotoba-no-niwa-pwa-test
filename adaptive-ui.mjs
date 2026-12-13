@@ -25,7 +25,9 @@ function render() {
   const area=document.getElementById('conceptReport');
   area.replaceChildren();
   for(const row of rows) {
+    const lesson=catalog.lessons.find(x=>x.lessonId===row.lessonId);
     const detail=document.createElement('details');
+    detail.id='concept-'+row.id;
     const summary=document.createElement('summary');
     summary.textContent=`${row.label} · ${row.status}${row.weak?' · 有遗忘或误答':''}`;
     detail.append(summary);
@@ -41,6 +43,29 @@ function render() {
     choices.className='sub';
     choices.textContent='易混选项（源于本课测验，非错误率统计）：'+(row.confusingChoices.join('／')||'暂无');
     detail.append(choices);
+    const linked=document.createElement('div');
+    linked.className='concept-links-list';
+    for(const id of row.exampleIds){
+      const example=lesson.examples.find(x=>x.id===id);
+      if(!example)continue;
+      const line=document.createElement('p');
+      const jp=document.createElement('span');jp.lang='ja';jp.textContent=example.jp;
+      line.append(jp,document.createTextNode(' — '+example.zh));
+      linked.append(line);
+    }
+    const cardNames=row.cardIds.map(id=>lesson.cards.find(x=>x.id===id)?.front).filter(Boolean);
+    const cardLine=document.createElement('p');cardLine.textContent='关联闪卡：'+(cardNames.join('／')||'本课暂无直接对应闪卡');linked.append(cardLine);
+    const quizNames=row.quizIds.filter(id=>!id.includes('-local-')).map(id=>lesson.quiz.find(x=>x.id===id)?.question).filter(Boolean);
+    const quizLine=document.createElement('p');quizLine.textContent='关联测验：'+quizNames.join('／');linked.append(quizLine);
+    const sceneLine=document.createElement('p');
+    sceneLine.textContent='直接关联的情境示例：'+(row.sampleScenarioIds.map(id=>lesson.roleplay.scenarios.find(x=>x.id===id)?.prompt).filter(Boolean).join('／')||'暂无；可练本课其他情境');
+    linked.append(sceneLine);
+    for(const [label,tab] of [['练本课闪卡','flash'],['做本课测验','quiz']]){
+      const button=document.createElement('button');button.type='button';button.textContent=label;
+      button.onclick=()=>window.openLearningTab?.(tab);
+      linked.append(button);
+    }
+    detail.append(linked);
     area.append(detail);
   }
 }

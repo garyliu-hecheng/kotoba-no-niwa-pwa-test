@@ -1,4 +1,4 @@
-const CACHE='kotoba-v1-reviewed-22';
+const CACHE='kotoba-v1-reviewed-23';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./content/lessons.json','./content/card-ids.mjs','./styles.css','./app.js','./study-state.mjs','./speech.mjs','./scene-art.mjs','./ui-v1.mjs','./lesson-drafts.mjs','./adaptive-ui.mjs','./adaptive-learning.mjs','./icons/title-192.png','./icons/title-512.png','./icons/title-180.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(asset=>new Request(asset,{cache:'no-store'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE&&(key.startsWith('dekiru-study-')||key.startsWith('kotoba-'))).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
