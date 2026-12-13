@@ -149,52 +149,52 @@
         },
         {
           "id": "l01-afternoon",
+          "front": "午後なら働けます。",
+          "back": "下午的话可以工作。",
+          "grammarId": "l01-g4",
+          "audioText": "午後なら働けます。"
+        },
+        {
+          "id": "l01-mairimashita",
+          "front": "面接に参りました。",
+          "back": "我是来参加面试的。",
+          "grammarId": "l01-g8",
+          "audioText": "面接に参りました。"
+        },
+        {
+          "id": "l01-reason",
           "front": "午前中は授業があるので、午後から働けます。",
           "back": "上午有课，所以下午可以工作。",
           "grammarId": "l01-g2",
           "audioText": "午前中は授業があるので、午後から働けます。"
         },
         {
-          "id": "l01-mairimashita",
-          "front": "午後なら働けます。",
-          "back": "下午的话可以工作。",
-          "grammarId": "l01-g3",
-          "audioText": "午後なら働けます。"
-        },
-        {
-          "id": "l01-reason",
-          "front": "面接に参りました。",
-          "back": "我是来参加面试的。",
-          "grammarId": "l01-g4",
-          "audioText": "面接に参りました。"
-        },
-        {
           "id": "l01-can-speak",
+          "front": "日本語を話せます。",
+          "back": "会说日语（能力）。",
+          "grammarId": "l01-g3",
+          "audioText": "日本語を話せます。"
+        },
+        {
+          "id": "l01-became-able",
           "front": "日本語を話せるようになりました。",
-          "back": "我渐渐会说日语了。",
+          "back": "变得会说日语了。",
           "grammarId": "l01-g5",
           "audioText": "日本語を話せるようになりました。"
         },
         {
-          "id": "l01-became-able",
+          "id": "l01-like-study",
           "front": "日本語を勉強するのが好きです。",
           "back": "我喜欢学习日语。",
           "grammarId": "l01-g6",
           "audioText": "日本語を勉強するのが好きです。"
         },
         {
-          "id": "l01-like-study",
-          "front": "我姓刘。",
-          "back": "私はリュウと申します。",
-          "grammarId": "l01-g1",
-          "audioText": "私はリュウと申します。"
-        },
-        {
           "id": "l01-study-fun",
-          "front": "上午有课，所以下午可以工作。",
-          "back": "午前中は授業があるので、午後から働けます。",
-          "grammarId": "l01-g2",
-          "audioText": "午前中は授業があるので、午後から働けます。"
+          "front": "日本語を勉強するのは楽しいです。",
+          "back": "学习日语这件事很有趣。",
+          "grammarId": "l01-g9",
+          "audioText": "日本語を勉強するのは楽しいです。"
         }
       ],
       "quiz": [
