@@ -1,9 +1,10 @@
-import {ALL_CARD_IDS} from './content/card-ids.mjs';
+import {ALL_CARD_IDS,ALL_QUIZ_IDS} from './content/card-ids.mjs';
 export const CARD_IDS = ['l01-introduce','l01-afternoon','l01-mairimashita','l01-reason','l01-can-speak','l01-became-able','l01-like-study','l01-study-fun'];
 export const STATE_KEY = 'kotoba-study:v1';
 const MAX_BACKUP = 100000;
 const isRecord = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const cardIdSet = new Set(ALL_CARD_IDS);
+const quizIdSet = new Set([...ALL_QUIZ_IDS,...Array.from({length:6},(_,i)=>`l01-local-q${i+1}`)]);
 const validCardId = id => cardIdSet.has(id);
 const validQuiz = q => isRecord(q) && Number.isInteger(q.correct) && Number.isInteger(q.total) && q.correct >= 0 && q.correct <= q.total && q.total <= 100 && typeof q.date === 'string';
 const validRouteId = id => ['map','comic','flash','quiz'].includes(id) || /^l(?:0[2-9]|1[0-5]):(?:map|comic|flash|quiz)$/.test(id);
@@ -15,7 +16,7 @@ export function validateState(x) {
   if (x.known.some(id => !validCardId(id))) throw Error('闪卡记录无效');
   if (Object.keys(x.route).some(id => !validRouteId(id) || typeof x.route[id] !== 'boolean')) throw Error('学习路线无效');
   if (x.quizHistory.some(q => !isRecord(q) || !Number.isInteger(q.correct) || !Number.isInteger(q.total) || q.correct < 0 || q.correct > q.total || q.total > 100 || typeof q.date !== 'string')) throw Error('测验记录无效');
-  if (x.quizAttempts !== undefined && (!Array.isArray(x.quizAttempts) || x.quizAttempts.length > 2000 || x.quizAttempts.some(a => !isRecord(a) || !(/^(?:l(?:0[1-9]|1[0-5])-q\d+|l01-local-q[1-6])$/.test(a.quizId)) || typeof a.correct !== 'boolean' || !Number.isFinite(a.at) || a.at < 0))) throw Error('逐题记录无效');
+  if (x.quizAttempts !== undefined && (!Array.isArray(x.quizAttempts) || x.quizAttempts.length > 2000 || x.quizAttempts.some(a => !isRecord(a) || !quizIdSet.has(a.quizId) || typeof a.correct !== 'boolean' || !Number.isFinite(a.at) || a.at < 0))) throw Error('逐题记录无效');
   return x;
 }
 function parse(s, fallback) { try { return JSON.parse(s ?? '') } catch { return fallback } }

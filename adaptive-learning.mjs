@@ -15,6 +15,7 @@ export function buildConceptGraph(catalog) {
     quizIds: [...lesson.quiz.filter(x => x.grammarId === point.id).map(x => x.id),
       ...firstLessonQuizGrammar.flatMap((id,i) => id === point.id ? [`l01-local-q${i+1}`] : [])],
     scenarioIds: lesson.roleplay.scenarios.map(x => x.id),
+    sampleScenarioIds: lesson.roleplay.scenarios.filter((_,i) => lesson.examples[i]?.grammarId === point.id).map(x => x.id),
     scenarioRelation: '本课情境（非逐句语法标注）',
     prerequisites: prerequisiteIds[point.id] || [],
     // These are authored distractors, not measured population error rates.

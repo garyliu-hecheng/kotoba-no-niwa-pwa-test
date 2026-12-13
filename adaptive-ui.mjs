@@ -31,7 +31,7 @@ function render() {
     detail.append(summary);
     const facts=document.createElement('p');
     facts.className='sub';
-    facts.textContent=`例句 ${row.exampleIds.length} · 闪卡 ${row.cardIds.length} · 测验 ${row.quizIds.length} · 本课情境 ${row.scenarioIds.length}（仅课程关联） · 逐题答对 ${row.quizCorrect}/${row.quizCount} · 遗忘 ${row.lapses} 次`;
+    facts.textContent=`例句 ${row.exampleIds.length} · 闪卡 ${row.cardIds.length} · 测验 ${row.quizIds.length} · 本课情境 ${row.scenarioIds.length}（其中示例填空直接关联 ${row.sampleScenarioIds.length} 项） · 逐题答对 ${row.quizCorrect}/${row.quizCount} · 遗忘 ${row.lapses} 次`;
     detail.append(facts);
     const prereq=document.createElement('p');
     prereq.className='sub';
