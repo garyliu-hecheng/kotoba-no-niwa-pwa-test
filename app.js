@@ -48,3 +48,4 @@ document.getElementById('closeInstallHelp').onclick=()=>help.hidden=true;
 if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)onlineStatus.textContent='🟢 在线 · 离线缓存已准备'}).catch(err=>{console.warn('PWA cache:',err);onlineStatus.textContent='⚠️ 离线缓存未启用'}));
 
 window.openLearningTab=setTab;window.markLearningStep=markStep;window.updateLearningRoute=updateRoute;window.resetFlashSession=()=>{dueMode=false;idx=0;flipped=false;flashRender()};
+window.openRecommendedCard=(id,asDue=true)=>{const position=cards.findIndex(card=>card.id===id);if(position<0)return false;dueMode=asDue;idx=position;flipped=false;flashRender();setTab('flash');return true};

@@ -1,5 +1,5 @@
-import {loadState} from './study-state.mjs';
-import {buildConceptGraph,conceptDiagnostics,recommendNext} from './adaptive-learning.mjs';
+import {loadState,STATE_KEY} from './study-state.mjs';
+import {buildConceptGraph,conceptDiagnostics,recommendNext,recordQuizAttempt} from './adaptive-learning.mjs';
 
 const picker = document.getElementById('lesson');
 const home = document.createElement('section');
@@ -7,11 +7,42 @@ home.className = 'card adaptive-card';
 home.setAttribute('aria-labelledby','adaptiveTitle');
 home.innerHTML = '<div class="over">OFFLINE STUDY GUIDE · 本机规则</div><h2 id="adaptiveTitle">今天建议学什么</h2><p id="adaptiveReason" role="status"></p><button id="adaptiveGo" class="primary" type="button">开始建议练习 →</button><p class="sub">只根据本机答题与闪卡记录排序；学习状态不代表语言熟练度。</p>';
 document.querySelector('.learning-route').before(home);
+const focusedPractice=document.createElement('section');
+focusedPractice.id='adaptivePractice';
+focusedPractice.className='sample-practice';
+focusedPractice.hidden=true;
+home.append(focusedPractice);
 const report = document.createElement('section');
 report.className = 'card adaptive-card';
 report.innerHTML = '<h3>语法学习诊断</h3><p class="sub">“待学”表示没有逐题或闪卡记录；“练习中”表示已有记录；“待复习”表示已练闪卡到期。旧版整轮成绩无法准确归到单个语法点。</p><div id="conceptReport"></div>';
 document.getElementById('review').append(report);
 let catalog, next;
+function showFocusedQuiz(chosen){
+  const lesson=catalog.lessons.find(x=>x.lessonId===chosen.lessonId);
+  const question=lesson?.quiz.find(x=>x.id===chosen.quizId);
+  if(!question)return false;
+  focusedPractice.replaceChildren();
+  const heading=document.createElement('h3');heading.textContent='针对「'+chosen.conceptId+'」再练一题';heading.tabIndex=-1;focusedPractice.append(heading);
+  const prompt=document.createElement('p');prompt.textContent=question.question;focusedPractice.append(prompt);
+  const feedback=document.createElement('p');feedback.className='sub';feedback.setAttribute('role','status');
+  const buttons=question.options.map((option,index)=>{
+    const button=document.createElement('button');button.type='button';button.className='draft-option';button.textContent=option;
+    button.onclick=()=>{
+      buttons.forEach(item=>item.disabled=true);
+      const correct=index===question.correctIndex;
+      feedback.textContent=(correct?'正确。':'你选择了「'+option+'」。示例答案是「'+question.options[question.correctIndex]+'」。')+
+        question.explanation+(correct||!question.distractorFeedback?.[index]?'':' 误答原因：'+question.distractorFeedback[index]);
+      try{const state=loadState(localStorage);recordQuizAttempt(state,question.id,correct);localStorage.setItem(STATE_KEY,JSON.stringify(state));document.dispatchEvent(new Event('study-state-updated'))}
+      catch{feedback.textContent+=' 本机存储不可用，本次结果未记录。'}
+    };
+    focusedPractice.append(button);return button;
+  });
+  focusedPractice.append(feedback);
+  focusedPractice.hidden=false;
+  heading.focus({preventScroll:true});
+  focusedPractice.scrollIntoView({block:'start',behavior:'smooth'});
+  return true;
+}
 function render() {
   if (!catalog) return;
   let state;
@@ -71,9 +102,13 @@ function render() {
 }
 document.getElementById('adaptiveGo').onclick=()=>{
   if(!next?.lessonId)return;
-  const index=catalog.lessons.findIndex(x=>x.lessonId===next.lessonId);
+  const chosen=next;
+  const index=catalog.lessons.findIndex(x=>x.lessonId===chosen.lessonId);
   if(index>=0 && picker.value!==String(index)){picker.value=String(index);picker.dispatchEvent(new Event('change',{bubbles:true}));}
-  window.openLearningTab?.(next.tab);
+  if(chosen.kind==='due' && window.openRecommendedCard?.(chosen.cardId,true))return;
+  if(chosen.kind==='weak' && chosen.quizId && showFocusedQuiz(chosen))return;
+  if(chosen.kind==='weak' && chosen.cardId && window.openRecommendedCard?.(chosen.cardId,false))return;
+  window.openLearningTab?.(chosen.tab);
 };
 document.addEventListener('catalog-ready',()=>{catalog=window.lessonCatalog;render()});
 document.addEventListener('study-state-updated',render);

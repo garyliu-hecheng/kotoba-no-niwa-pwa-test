@@ -30,23 +30,27 @@ export function conceptDiagnostics(graph, state, now = Date.now()) {
   return graph.map(node => {
     const cards = node.cardIds.map(id => state?.srs?.[id]).filter(Boolean);
     const answers = attempts.filter(x => node.quizIds.includes(x.quizId));
-    const latest = answers.at(-1);
+    const latestByQuiz=new Map(answers.map(answer=>[answer.quizId,answer]));
+    const weakQuizId=[...latestByQuiz.values()].filter(answer=>!answer.correct).at(-1)?.quizId;
     const dueCards = node.cardIds.filter(id => state?.srs?.[id] && state.srs[id].due <= now);
     const lapses = cards.reduce((n, c) => n + (c.lapses || 0), 0);
-    const weak = latest?.correct === false || cards.some(c => c.step === 0 && (c.lapses || 0) > 0);
+    const failedCardId=node.cardIds.find(id=>state?.srs?.[id]?.step===0 && (state.srs[id].lapses || 0)>0);
+    const weak = Boolean(weakQuizId || failedCardId);
     const status = dueCards.length ? '待复习' : cards.length || answers.length ? '练习中' : '待学';
-    return {...node, status, dueCards, lapses, weak, quizCount: answers.length,
+    return {...node, status, dueCards, lapses, weak, weakQuizId, failedCardId, quizCount: answers.length,
       quizCorrect: answers.filter(x => x.correct).length};
   });
 }
 
 export function recommendNext(diagnostics) {
   const due = diagnostics.find(x => x.dueCards.length);
-  if (due) return {kind:'due', conceptId:due.id, lessonId:due.lessonId, tab:'flash',
+  if (due) return {kind:'due', conceptId:due.id, lessonId:due.lessonId, tab:'flash',cardId:due.dueCards[0],
     reason:`「${due.label}」有 ${due.dueCards.length} 张已学习闪卡到期。`};
   const weak = diagnostics.find(x => x.weak);
   if (weak) return {kind:'weak', conceptId:weak.id, lessonId:weak.lessonId,
-    tab:weak.quizIds.length ? 'quiz' : 'flash',
+    tab:weak.weakQuizId ? 'quiz' : 'flash',
+    quizId:weak.weakQuizId?.includes('-local-') ? weak.quizIds.find(id=>!id.includes('-local-')) : weak.weakQuizId,
+    cardId:weak.failedCardId,
     reason:`「${weak.label}」有答错或遗忘记录，建议再练。`};
   const fresh = diagnostics.find(x => x.status === '待学' &&
     x.prerequisites.every(id => diagnostics.find(y => y.id === id)?.status !== '待学'));
