@@ -29,3 +29,65 @@ main{max-width:none;padding:14px 45px 65px}.welcome{display:flex;align-items:cen
 @media print{.side,header,.mobile-top,main>*:not(#teacherPreview),#teacherPreview button,#teacherPreview textarea{display:none!important}.app-shell{display:block}.app-body{width:100%}main{padding:0}#teacherPreview{display:block!important;box-shadow:none!important;border:0!important}.draft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.draft-tile{break-inside:avoid}body{background:white;color:black}}
 
 [hidden]{display:none!important}.app-shell.draft-selected{grid-template-columns:1fr}
+
+/* V1 depth system: raised actions, layered study surfaces, calm motion. */
+:root{
+  --bg:#f4f1e9;
+  --ink:#20382f;
+  --green:#245744;
+  --line:#dfe7dc;
+  --shadow:0 2px 0 #dce5da,0 14px 30px rgba(29,62,45,.10);
+  --shadow-high:0 3px 0 #cbdacb,0 22px 45px rgba(28,59,43,.18);
+  --shadow-low:inset 0 2px 7px rgba(24,54,39,.08);
+}
+body{background:radial-gradient(circle at 82% 4%,#e4eee3 0,transparent 28%),radial-gradient(circle at 8% 68%,#fff8e8 0,transparent 32%),var(--bg)}
+.app-shell{background:linear-gradient(160deg,rgba(255,255,255,.45),transparent 48%)}
+.side{background:linear-gradient(180deg,#f8faf3,#e9f0e8 85%);box-shadow:inset -1px 0 #d6e2d7,8px 0 28px rgba(29,62,45,.04)}
+.brand-mark{background:linear-gradient(145deg,#347a5f,#1e4c3c);box-shadow:inset 0 2px 1px #ffffff50,0 4px 0 #183d30,0 12px 20px rgba(29,62,45,.20)}
+.toolbar button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.toolbar button:hover{transform:translateY(-2px)}
+.toolbar button.active{background:linear-gradient(160deg,#34785d,#1e503d);box-shadow:inset 0 1px 0 #ffffff48,0 3px 0 #17402e,0 12px 23px rgba(28,65,45,.21)}
+.hero{isolation:isolate;background:linear-gradient(145deg,#f5f9ef 0%,#e2eddf 54%,#cfe2cc 100%);border:1px solid #d9e7d7;box-shadow:inset 0 2px 1px #fff,0 5px 0 #c1d6c1,0 26px 46px rgba(31,72,51,.16)}
+.hero:before{background:radial-gradient(circle at 32% 32%,#e9f4e2,#bfd9be 72%);box-shadow:inset -12px -14px 30px #83b18c36,0 15px 25px #486c5025}
+.hero:after{content:"";position:absolute;left:12%;right:12%;bottom:-24px;height:36px;border-radius:50%;background:#214f3430;filter:blur(20px);z-index:-1}
+.hero-text{position:relative;z-index:2;text-shadow:0 1px 0 #fff8}
+.hero-visual .circle{background:linear-gradient(145deg,#fffef8,#f6eed7);box-shadow:inset 0 2px 2px #fff,4px 5px 0 #c5d6bf,13px 18px 0 #a5c6a5,20px 28px 26px #2e5c3f35;transform:rotate(-9deg) translateY(-5px)}
+.hero-visual .spark{filter:drop-shadow(1px 3px 2px #34513b70)}
+button,select{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+button:not(.story-panel):not(.concept-topic):not(.route-step):not(.draft-flip):not(.flip):not(.toolbar button){box-shadow:inset 0 1px 0 #fff,0 2px 0 #d5dfd2,0 7px 15px rgba(31,64,44,.07)}
+button.primary,.hero-actions .primary{background:linear-gradient(160deg,#347a5f,#1e513e);border-color:#1d513c;box-shadow:inset 0 1px 0 #ffffff55,0 3px 0 #173d2e,0 12px 22px #24574438!important}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 5px #173d2e24,0 1px 0 #c4d3c3!important}
+.panel .card,.learning-route,.lesson-picker,#teacherPreview,.appinfo{background:linear-gradient(155deg,#fff,#fbfdf9 75%,#f7faf4);border:1px solid #e0e9dd;box-shadow:inset 0 2px 0 #fff,0 3px 0 #e0e8dc,0 18px 36px rgba(37,71,50,.10)}
+.lesson-picker{position:relative}
+.lesson-picker select{background:transparent;box-shadow:none}
+.learning-route{position:relative}
+.route-progress{background:linear-gradient(160deg,#edf6e9,#dbead8);box-shadow:var(--shadow-low),0 1px 0 #fff}
+.route-step{background:linear-gradient(145deg,#fff,#eef5ec);border-color:#d7e5d7;box-shadow:inset 0 1px 0 #fff,0 3px 0 #d2e0d0,0 9px 15px #234b3512}
+.route-step.current{background:linear-gradient(145deg,#f3fbf0,#dceedd);box-shadow:inset 0 1px 0 #fff,0 3px 0 #9cc9a8,0 0 0 2px #c7e4d0,0 12px 20px #214b3220}
+.route-step.completed{background:linear-gradient(145deg,#f4faf2,#deefdf)}
+.step-badge{background:linear-gradient(150deg,#eaf5e9,#d5e9d6);box-shadow:inset 0 1px 0 #fff,0 2px 0 #b7d2ba}
+.concept-map{background:linear-gradient(160deg,#f0f7ee,#e7f0e7);box-shadow:var(--shadow-low)}
+.concept-core{background:linear-gradient(145deg,#438668,#245744);box-shadow:inset 0 2px 0 #ffffff33,0 5px 0 #194332,0 18px 28px #295c3d36}
+.concept-topic{background:linear-gradient(145deg,#fff,#f6faf5);box-shadow:inset 0 1px 0 #fff,0 3px 0 #d7e5d5,0 11px 20px #2d593818}
+.concept-topic.selected{background:linear-gradient(145deg,#ecf8eb,#dcefdc);box-shadow:inset 0 1px 0 #fff,0 3px 0 #9cc7a1,0 0 0 2px #c7e2cb,0 12px 22px #1c54311f}
+.concept-detail,.branch,.draft-tile{background:linear-gradient(150deg,#fff,#f9fcf7);box-shadow:inset 0 1px 0 #fff,0 3px 0 #e4eae0,0 11px 20px #2e5b3d12}
+.story-panel{background:linear-gradient(180deg,#fff,#fcfdf9);box-shadow:inset 0 1px 0 #fff,0 4px 0 #e0e8dc,0 17px 25px #28472d20;transition:transform .18s ease,box-shadow .18s ease}
+.story-panel:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 6px 0 #cedecf,0 23px 30px #28472d26}
+.story-art{box-shadow:inset 0 -12px 16px #3348321c}
+.art-person{filter:drop-shadow(4px 10px 3px #273a2c30)}
+.flip,.draft-flip{background:radial-gradient(circle at 82% 12%,#fff1c7,transparent 40%),linear-gradient(145deg,#f8fdf5,#e8f3e6);border-color:#d6e5d4;box-shadow:inset 0 2px 0 #fff,0 5px 0 #cbdcca,0 20px 30px #2a613a20}
+.flip:hover,.draft-flip:hover{transform:translateY(-3px) rotateX(2deg)}
+.draft-warning,.hint,.banner{background:linear-gradient(145deg,#fff9e9,#f9edcc);box-shadow:inset 0 1px 0 #fff,0 3px 0 #eadbb1}
+.status{box-shadow:inset 0 1px 0 #fff,0 2px 0 #d8e6d8}
+@media(max-width:900px){
+  .side{background:rgba(255,253,247,.94);backdrop-filter:blur(16px);box-shadow:0 -3px 0 #dce6db,0 -14px 34px rgba(31,65,45,.16)}
+  .toolbar button.active{background:linear-gradient(160deg,#eaf5e9,#d6e9d9);color:#245744;box-shadow:inset 0 1px 0 #fff,0 3px 0 #bdd5c2,0 8px 14px #2c5c3c1c}
+  .hero{box-shadow:inset 0 2px 1px #fff,0 4px 0 #c1d6c1,0 18px 28px rgba(31,72,51,.14)}
+}
+@media(max-width:420px){
+  .hero-visual .circle{box-shadow:inset 0 2px 2px #fff,2px 3px 0 #c5d6bf,7px 10px 0 #a5c6a5,10px 17px 16px #2e5c3f35}
+  .panel .card,.learning-route,.lesson-picker,#teacherPreview,.appinfo{box-shadow:inset 0 1px 0 #fff,0 2px 0 #e0e8dc,0 12px 20px rgba(37,71,50,.10)}
+}
+@media(prefers-reduced-motion:reduce){button,.story-panel,.toolbar button{transition:none!important}button:hover,.story-panel:hover,.toolbar button:hover,.flip:hover,.draft-flip:hover{transform:none!important}}
+@media print{body,.app-shell,.panel .card,.learning-route,.lesson-picker,#teacherPreview,.appinfo{background:#fff!important;box-shadow:none!important}.hero:after{display:none}}
